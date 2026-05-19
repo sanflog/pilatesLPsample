@@ -1,0 +1,37 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-line);
+  color: var(--color-white);
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: var(--color-line-dark);
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.md {
+  font-size: 15px;
+  padding: 12px 28px;
+}
+
+.lg {
+  font-size: 17px;
+  padding: 16px 36px;
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}

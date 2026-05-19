@@ -1,0 +1,147 @@
+.section {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+/* ════════════════════════════════════
+   背景画像レイヤー
+════════════════════════════════════ */
+.bgPc,
+.bgSp {
+  position: absolute;
+  inset: 0;
+}
+
+.bgSp {
+  display: none;
+}
+
+.bgImagePc {
+  object-fit: cover;
+  object-position: right center;
+}
+
+.bgImageSp {
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* PC: 左→右グラデーション（テキスト側を読みやすく） */
+.overlayPc {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(253, 246, 240, 0.96) 0%,
+    rgba(250, 243, 236, 0.88) 30%,
+    rgba(248, 240, 232, 0.50) 55%,
+    transparent 75%
+  );
+}
+
+/* SP: 上→下グラデーション（テキストを上部に重ねる用） */
+.overlaySp {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(250, 244, 238, 0.93) 0%,
+    rgba(250, 244, 238, 0.80) 30%,
+    rgba(250, 244, 238, 0.35) 55%,
+    transparent 72%
+  );
+}
+
+/* ════════════════════════════════════
+   PC コンテンツ：左側に左揃え配置
+════════════════════════════════════ */
+.inner {
+  position: relative;
+  z-index: 1;
+  /* ページの左端マージンに揃えて左側配置 */
+  margin-left: max(24px, calc((100vw - 1080px) / 2 + 24px));
+  margin-right: 0;
+  max-width: 500px;
+  padding: 120px 0 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--color-primary-dark);
+  margin-bottom: 20px;
+  border-left: 3px solid var(--color-primary);
+  padding-left: 10px;
+}
+
+.heading {
+  font-size: clamp(28px, 3.6vw, 48px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-text);
+  margin-bottom: 20px;
+}
+
+.sub {
+  font-size: clamp(13px, 1.3vw, 15px);
+  color: var(--color-text-light);
+  line-height: 1.85;
+  margin-bottom: 36px;
+}
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--color-text-light);
+}
+
+.brPc {
+  display: block;
+}
+
+/* ════════════════════════════════════
+   SP（〜768px）：テキストを画像上部に重ねる
+════════════════════════════════════ */
+@media (max-width: 768px) {
+  .bgPc { display: none; }
+  .bgSp { display: block; }
+
+  .inner {
+    /* 左上から開始、全幅 */
+    margin-left: 0;
+    max-width: 100%;
+    padding: 48px 24px 40px;
+    align-items: flex-start;
+  }
+
+  .heading {
+    font-size: clamp(21px, 5.5vw, 28px);
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+
+  .sub {
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  /* SP では改行を消してコンパクト化 */
+  .brPc {
+    display: none;
+  }
+
+  .cta {
+    align-items: flex-start;
+  }
+}
